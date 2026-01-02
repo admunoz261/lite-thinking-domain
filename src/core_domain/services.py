@@ -1,3 +1,5 @@
+import json
+import hashlib
 from textblob import TextBlob
 
 class ProductAnalysisService:
