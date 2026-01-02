@@ -29,3 +29,16 @@ class ProductAnalysisService:
             
         # Retornamos una lista única eliminando duplicados
         return list(set(tags))
+    
+class IntegrityService:
+    """Servicio de Dominio: Lógica tipo Blockchain"""
+
+    @staticmethod
+    def generate_block_hash(product_data):
+        """
+        Genera un hash SHA-256 basado en los datos críticos del producto.
+        Si estos datos cambian, el hash no coincidirá (principio de inmutabilidad).
+        """
+        # Ordenamos las llaves para asegurar consistencia
+        encoded_data = json.dumps(product_data, sort_keys=True).encode()
+        return hashlib.sha256(encoded_data).hexdigest()
